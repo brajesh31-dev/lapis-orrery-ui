@@ -13,3 +13,17 @@ flowchart LR
 ~~~
 
 The UTC instant is the source of truth. Each IANA zone formats that same instant, so the repeated local clock hour is distinguishable by offset after the fallback transition. Hiding a day-shift badge never hides its calendar date. The geometry and session controls do not modify the appointment or contact any external calendar.
+
+## Compose without synchronizing unrelated state
+
+```mermaid
+flowchart LR
+  U[UTC minute and zone IDs] --> A[Public appointment value]
+  W[Window, block and gap] --> B[Public session value]
+  A --> P[Time summary with both offsets]
+  B --> Q[Block summary with exact spare minutes]
+  P --> C[Printable handoff]
+  Q --> C
+```
+
+The example imports only the two modules it uses. Each control still owns its state. The wrapper reads public snapshots on <code>lapis-change</code>, keeps the two live summaries distinct, and sends nothing outside the browser.
