@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatory handoff card · Lapis Orrery UI</title><link rel="stylesheet" href="card.css"><script type="module" src="card.js"></script></head>
+<body><main>
+<header><a href="../../">Back to Lapis Orrery</a><p class="flag">Lapis Observatory / Field Note 01</p><h1>Observatory handoff card</h1><p>Compare the same starting instant in two time zones. Prepare an independent estimate for complete work blocks, then print both facts to share with your partner.</p></header>
+<div class="layout"><section aria-labelledby="appointment"><h2 id="appointment">Starting instant</h2><lapis-zone-appointment></lapis-zone-appointment></section>
+<section aria-labelledby="blocks"><h2 id="blocks">Work blocks</h2><lapis-session-slicer></lapis-session-slicer></section></div>
+<section class="card" aria-labelledby="handoff"><h2 id="handoff">Accepted handoff</h2><output id="instant" role="status" aria-live="polite" aria-atomic="true">Loading local times…</output><output id="blocks-result" role="status" aria-live="polite" aria-atomic="true">Loading work blocks…</output><p>The starting time does not determine the available work window. This card does not create a calendar event or look up an astronomical observation.</p><button id="print" type="button" disabled>Print handoff</button></section>
+</main></body></html>
