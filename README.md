@@ -2,6 +2,18 @@
 
 **Three independent browser-native controls in an original blue ceramic observatory.** Compare a single UTC appointment across IANA zones, calculate a shortest turn, or budget complete session blocks. No runtime dependencies or imported art.
 
+[Live gallery](https://brajesh31-dev.github.io/lapis-orrery-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](ACCESSIBILITY.md) · [Release guide](RELEASE.md)
+
+## Contents
+
+- [Controls](#controls)
+- [Quickstart](#quickstart)
+- [Install from GitHub Packages](#install-from-github-packages)
+- [Interaction and accessibility](docs/INTERACTION.md)
+- [Artwork notice](NOTICE)
+
+## Controls
+
 | Control | Element | Use |
 | --- | --- | --- |
 | [Zone Appointment](zone-appointment/README.md) | `<lapis-zone-appointment>` | Compare a fixed UTC instant in two IANA zones, including date boundaries and DST. |
@@ -9,6 +21,8 @@
 | [Session Slicer](session-slicer/README.md) | `<lapis-session-slicer>` | Fit complete blocks plus between-block gaps within a fixed minute budget. |
 
 ![Actual Chromium frames of the repeated New York hour, changing the displayed offset as the shutters travel](docs/visuals/shutter-study.png)
+
+## Quickstart
 
 Serve the checkout with `python3 -m http.server 8000 --bind 127.0.0.1`. Open the root or `/zone-appointment/`. Edit the UTC field or choose either local zone. The default appointment falls on the New York 2026 autumn DST transition; moving it one UTC hour forward repeats 01:30 with a different offset.
 
@@ -21,4 +35,16 @@ The date is always visible; the toggle only hides the date-shift badges. Relayed
 
 [Interaction and accessibility](docs/INTERACTION.md) · [Local verification](docs/VERIFICATION.md)
 
-No hosted Pages, GitHub release or npm publication is claimed. Use `npm pack ./zone-appointment --ignore-scripts` for an independent local install. The optional umbrella registers all three. Original artwork and code © 2026 Brajesh Kumar, [MIT](LICENSE).
+Use `npm pack ./zone-appointment --ignore-scripts` for an independent offline archive.
+
+## Install from GitHub Packages
+
+Authenticate the GitHub Packages registry for `@brajesh31-dev`, then import the installed module in the browser:
+
+~~~sh
+npm install @brajesh31-dev/lapis-orrery-ui-zone-appointment
+npm install @brajesh31-dev/lapis-orrery-ui-bearing-difference
+npm install @brajesh31-dev/lapis-orrery-ui-session-slicer
+~~~
+
+The umbrella `@brajesh31-dev/lapis-orrery-ui` registers all three. These names do not imply public npm publication. Original artwork and code © 2026 Brajesh Kumar, [MIT](LICENSE).
