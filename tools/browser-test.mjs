@@ -100,8 +100,24 @@ try{
         await el.evaluate(e=>e.value={window:15,block:5,gap:30});assert.deepEqual(await value(),{window:15,block:5,gap:30,count:1,used:5,spare:10});
       }
     }
+    assert.equal((await page.goto(origin+'/examples/observatory-card/')).status(),200);
+    const at=page.locator('#instant'), bs=page.locator('#blocks-result');
+    assert.equal(await bs.textContent(),'3 complete blocks · 85 min used · 5 min spare');
+    const earlier='America/New_York: 2026-11-01 01:30 (GMT-4) · Asia/Kolkata: 2026-11-01 11:00 (GMT+5:30)';
+    const later='America/New_York: 2026-11-01 01:30 (GMT-5) · Asia/Kolkata: 2026-11-01 12:00 (GMT+5:30)';
+    assert.equal(await at.textContent(),earlier);
+    const picker=page.getByLabel('UTC appointment');
+    await picker.fill('2026-11-01T06:30');
+    await page.getByRole('combobox',{name:'First time zone'}).focus();
+    await page.getByText(later,{exact:true}).waitFor();
+    assert.equal(await bs.textContent(),'3 complete blocks · 85 min used · 5 min spare');
+    await page.getByRole('slider',{name:'Window minutes'}).press('Home');
+    assert.equal(await bs.textContent(),'0 complete blocks · 0 min used · 15 min spare');
+    assert.equal(await at.textContent(),later);
+    assert.equal(await page.getByRole('button',{name:'Print handoff'}).isEnabled(),true);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(faults,[]);
-    console.log('Lapis Orrery '+config.width+' px ('+config.reducedMotion+'): gallery + 3 isolated routes, DST offset repeat, date shifts, staged shutters, and utility behavior');
+    console.log('Lapis Orrery '+config.width+' px ('+config.reducedMotion+'): gallery + 3 isolated routes + handoff card, DST offset repeat, date shifts, staged shutters, and utility behavior');
     await page.close();
   }
   if(process.env.LAPIS_QA){
