@@ -9,6 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/brajesh31-dev/lapis-orrery-ui.git"
   },
+  "homepage": "https://brajesh31-dev.github.io/lapis-orrery-ui/",
   "exports": {
     ".": "./lapis-orrery-ui.js",
     "./zone-appointment": "./zone-appointment/zone-appointment.js",
@@ -35,6 +36,7 @@
     "lapis-orrery-ui.js",
     "README.md",
     "LICENSE",
+    "NOTICE",
     "zone-appointment/zone-appointment.js",
     "bearing-difference/bearing-difference.js",
     "session-slicer/session-slicer.js"
