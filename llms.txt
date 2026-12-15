@@ -1,0 +1,7 @@
+# Lapis Orrery UI
+
+Three browser controls themed as ceramic time instruments.
+
+- [Zone Appointment](zone-appointment/README.md): Compare a fixed UTC instant in two IANA zones, including date boundaries and DST.
+- [Bearing Difference](bearing-difference/README.md): Find the shorter signed turn between two orientations, including zero and opposite bearings.
+- [Session Slicer](session-slicer/README.md): Fit complete blocks plus between-block gaps within a fixed minute budget.
