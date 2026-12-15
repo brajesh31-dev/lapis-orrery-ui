@@ -1,0 +1,4 @@
+Lapis Orrery UI
+Copyright (c) 2026 Brajesh Kumar
+
+The blue ceramic clock shutters, reticle, instrument face and actual browser motion study are original MIT-licensed work. Time-zone conversion uses the browser's Intl data; no external calendar, time service, font or illustration is bundled.
