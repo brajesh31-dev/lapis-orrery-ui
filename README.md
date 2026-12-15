@@ -2,13 +2,15 @@
 
 **Three independent browser-native controls in an original blue ceramic observatory.** Compare a single UTC appointment across IANA zones, calculate a shortest turn, or budget complete session blocks. No runtime dependencies or imported art.
 
-[Live gallery](https://brajesh31-dev.github.io/lapis-orrery-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](ACCESSIBILITY.md) · [Release guide](RELEASE.md)
+[🎛️ Live gallery](https://brajesh31-dev.github.io/lapis-orrery-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](ACCESSIBILITY.md) · [Release guide](RELEASE.md) · [🗒️ Observatory handoff card](https://brajesh31-dev.github.io/lapis-orrery-ui/examples/observatory-card/)
 
 ## Contents
 
 - [Controls](#controls)
 - [Quickstart](#quickstart)
 - [Install from GitHub Packages](#install-from-github-packages)
+- [Observatory handoff card](#observatory-handoff-card)
+- [Documentation](#documentation)
 - [Interaction and accessibility](docs/INTERACTION.md)
 - [Artwork notice](NOTICE)
 
@@ -37,6 +39,10 @@ The date is always visible; the toggle only hides the date-shift badges. Relayed
 
 Use `npm pack ./zone-appointment --ignore-scripts` for an independent offline archive.
 
+## Observatory handoff card
+
+Compare the same UTC instant in two zones and plan an independent set of complete work blocks. The [printable example](examples/observatory-card/index.html) keeps both local dates and numeric offsets. Try changing the default UTC time from 05:30 to 06:30 on November 1, 2026: New York stays at 01:30, but the offset changes from GMT−4 to GMT−5. The work estimate does not move.
+
 ## Install from GitHub Packages
 
 Authenticate the GitHub Packages registry for `@brajesh31-dev`, then import the installed module in the browser:
@@ -48,3 +54,13 @@ npm install @brajesh31-dev/lapis-orrery-ui-session-slicer
 ~~~
 
 The umbrella `@brajesh31-dev/lapis-orrery-ui` registers all three. These names do not imply public npm publication. Original artwork and code © 2026 Brajesh Kumar, [MIT](LICENSE).
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [Observatory notes](docs/OBSERVATORY-NOTES.md) | Repeated hours, shortest turns and exact whole-block budgets |
+| [Installation](docs/INSTALL.md) | Browser hosting, registry and offline archives |
+| [Interaction](docs/INTERACTION.md) · [Architecture](docs/ARCHITECTURE.md) | Public event behavior and what owns each state |
+| [Verification](docs/VERIFICATION.md) | Browser, offline package and exact hosted checks |
+| [Support](SUPPORT.md) · [Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) | Reproduction, community standards and private reports |
