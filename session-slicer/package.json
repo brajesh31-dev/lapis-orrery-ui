@@ -1,0 +1,28 @@
+{
+  "name": "@brajesh31-dev/lapis-orrery-ui-session-slicer",
+  "version": "1.0.0",
+  "description": "Fit complete blocks plus between-block gaps within a fixed minute budget.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lapis-orrery-ui.git",
+    "directory": "session-slicer"
+  },
+  "exports": {
+    ".": "./session-slicer.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "session-slicer.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
